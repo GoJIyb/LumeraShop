@@ -1,0 +1,33 @@
+:root {
+    --lumera-rose: #c98a7a;
+    --lumera-deep: #7a4a3a;
+    --lumera-bg: #fdf6f3;
+    --lumera-accent: #e8c4b8;
+}
+
+body { background: var(--lumera-bg); color: #3a2c27; }
+
+.lumera-nav { background: #ffffff; }
+.lumera-brand { color: var(--lumera-deep) !important; letter-spacing: 1px; }
+.navbar .nav-link { color: var(--lumera-deep); }
+.navbar .nav-link:hover { color: var(--lumera-rose); }
+
+.btn-lumera {
+    background: var(--lumera-rose);
+    border-color: var(--lumera-rose);
+    color: #fff;
+}
+.btn-lumera:hover { background: var(--lumera-deep); border-color: var(--lumera-deep); color: #fff; }
+
+.hero {
+    background: linear-gradient(135deg, var(--lumera-accent), var(--lumera-bg));
+    border-radius: 1rem;
+    padding: 3rem 2rem;
+}
+
+.product-card { transition: transform .15s ease, box-shadow .15s ease; }
+.product-card:hover { transform: translateY(-4px); box-shadow: 0 .5rem 1rem rgba(122,74,58,.15); }
+.product-card img { object-fit: cover; height: 200px; }
+
+.lumera-footer { background: var(--lumera-deep); }
+.price-tag { color: var(--lumera-deep); font-weight: 700; }

@@ -1,0 +1,17 @@
+@model Product
+@{
+    ViewData["Title"] = "Видалення товару";
+}
+<h1 class="text-danger mb-3">Видалити товар?</h1>
+<div class="card border-0 shadow-sm col-lg-6">
+    <div class="card-body">
+        <h5>@Model.Name</h5>
+        <p class="text-muted">@Model.Category?.Name • @Model.Specification</p>
+        <p class="price-tag">@Model.Price.ToString("0.00") ₴</p>
+        <form asp-action="Delete" method="post">
+            <input type="hidden" asp-for="Id" />
+            <button type="submit" class="btn btn-danger">Так, видалити</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Скасувати</a>
+        </form>
+    </div>
+</div>

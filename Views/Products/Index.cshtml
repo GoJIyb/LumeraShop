@@ -1,0 +1,66 @@
+@model ProductListViewModel
+@using Microsoft.AspNetCore.Identity
+@inject SignInManager<LumeraShop.Models.ApplicationUser> SignInManager
+@{
+    ViewData["Title"] = "Товари";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="lumera-brand">Товари</h1>
+    @if (User.IsInRole("Admin"))
+    {
+        <a asp-action="Create" class="btn btn-lumera"><i class="bi bi-plus-circle"></i> Додати товар</a>
+    }
+</div>
+
+<!-- Лаб.4: фільтрація -->
+<form method="get" class="row g-2 mb-4">
+    <div class="col-md-4">
+        <input type="text" name="Search" value="@Model.Filter.Search" class="form-control" placeholder="Пошук...">
+    </div>
+    <div class="col-md-3">
+        <select name="CategoryId" class="form-select">
+            <option value="">Усі категорії</option>
+            @foreach (var c in Model.Categories)
+            {
+                if (Model.Filter.CategoryId == c.Id)
+                { <option value="@c.Id" selected>@c.Name</option> }
+                else
+                { <option value="@c.Id">@c.Name</option> }
+            }
+        </select>
+    </div>
+    <div class="col-md-2"><button class="btn btn-lumera w-100">Фільтр</button></div>
+</form>
+
+<div class="table-responsive">
+    <table class="table table-hover align-middle bg-white shadow-sm">
+        <thead class="table-light">
+            <tr>
+                <th>Фото</th><th>Назва</th><th>Категорія</th><th>Характеристика</th>
+                <th class="text-end">Ціна, ₴</th><th>Склад</th><th></th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var p in Model.Products)
+        {
+            <tr>
+                <td><img src="@p.ImageUrl" width="56" height="40" style="object-fit:cover;border-radius:6px"></td>
+                <td>@p.Name</td>
+                <td>@p.Category?.Name</td>
+                <td>@p.Specification</td>
+                <td class="text-end price-tag">@p.Price.ToString("0.00")</td>
+                <td>@p.Stock</td>
+                <td class="text-nowrap">
+                    <a asp-action="Details" asp-route-id="@p.Id" class="btn btn-sm btn-outline-secondary">Деталі</a>
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <a asp-action="Edit" asp-route-id="@p.Id" class="btn btn-sm btn-outline-primary">Ред.</a>
+                        <a asp-action="Delete" asp-route-id="@p.Id" class="btn btn-sm btn-outline-danger">Видал.</a>
+                    }
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>

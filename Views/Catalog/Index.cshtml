@@ -1,0 +1,77 @@
+@model ProductListViewModel
+@{
+    ViewData["Title"] = "Каталог";
+}
+
+<h1 class="lumera-brand mb-4">Каталог косметики</h1>
+
+<!-- Лаб.4: панель фільтрації -->
+<form method="get" class="row g-2 mb-4 p-3 bg-white rounded shadow-sm">
+    <div class="col-md-3">
+        <input type="text" name="Search" value="@Model.Filter.Search"
+               class="form-control" placeholder="Назва...">
+    </div>
+    <div class="col-md-3">
+        <select name="CategoryId" class="form-select">
+            <option value="">Усі категорії</option>
+            @foreach (var c in Model.Categories)
+            {
+                if (Model.Filter.CategoryId == c.Id)
+                {
+                    <option value="@c.Id" selected>@c.Name</option>
+                }
+                else
+                {
+                    <option value="@c.Id">@c.Name</option>
+                }
+            }
+        </select>
+    </div>
+    <div class="col-md-2">
+        <input type="number" step="0.01" name="MinPrice" value="@Model.Filter.MinPrice"
+               class="form-control" placeholder="Ціна від">
+    </div>
+    <div class="col-md-2">
+        <input type="number" step="0.01" name="MaxPrice" value="@Model.Filter.MaxPrice"
+               class="form-control" placeholder="Ціна до">
+    </div>
+    <div class="col-md-2">
+        <select name="Sort" class="form-select" onchange="this.form.submit()">
+            <option value="">Сортування</option>
+            <option value="name" selected="@(Model.Filter.Sort == "name")">За назвою</option>
+            <option value="price_asc" selected="@(Model.Filter.Sort == "price_asc")">Дешевші</option>
+            <option value="price_desc" selected="@(Model.Filter.Sort == "price_desc")">Дорожчі</option>
+        </select>
+    </div>
+    <div class="col-12">
+        <button type="submit" class="btn btn-lumera">Застосувати фільтр</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Скинути</a>
+    </div>
+</form>
+
+@if (!Model.Products.Any())
+{
+    <div class="alert alert-info">За вашим запитом нічого не знайдено.</div>
+}
+else
+{
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+        @foreach (var p in Model.Products)
+        {
+            <div class="col">
+                <div class="card h-100 product-card border-0 shadow-sm">
+                    <img src="@p.ImageUrl" class="card-img-top" alt="@p.Name">
+                    <div class="card-body">
+                        <h5 class="card-title">@p.Name</h5>
+                        <p class="text-muted small mb-1">@p.Category?.Name • @p.Specification</p>
+                        <p class="price-tag mb-0">@p.Price.ToString("0.00") ₴</p>
+                    </div>
+                    <div class="card-footer bg-transparent border-0">
+                        <a asp-controller="Products" asp-action="Details" asp-route-id="@p.Id"
+                           class="btn btn-outline-secondary btn-sm w-100">Детальніше</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}

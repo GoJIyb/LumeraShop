@@ -1,0 +1,17 @@
+@model LumeraShop.Models.ApplicationUser
+@{ ViewData["Title"] = "Мій профіль"; }
+<h1 class="lumera-brand mb-3">Мій профіль</h1>
+<div class="card border-0 shadow-sm col-lg-6">
+    <div class="card-body">
+        <p><strong>Нікнейм:</strong> @Model?.UserName</p>
+        <p><strong>Повне ім'я:</strong> @Model?.FullName</p>
+        <p><strong>E-mail:</strong> @Model?.Email
+           @if (Model?.EmailConfirmed ?? false)
+           { <span class="badge bg-success">підтверджено</span> }
+           else
+           { <span class="badge bg-warning text-dark">не підтверджено</span> }
+        </p>
+        <p><strong>Дата реєстрації:</strong> @Model?.RegisteredAt.ToLocalTime().ToString("dd.MM.yyyy")</p>
+        <a asp-action="ChangePassword" class="btn btn-lumera">Змінити пароль</a>
+    </div>
+</div>

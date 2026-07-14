@@ -1,0 +1,46 @@
+@model ContactFormViewModel
+@{
+    ViewData["Title"] = "Контакти";
+}
+<h1 class="lumera-brand mb-3">Зв'яжіться з нами</h1>
+
+@if (Model.Sent)
+{
+    <div class="alert alert-success">Дякуємо! Ваше повідомлення надіслано.</div>
+}
+
+<div class="row g-4">
+    <div class="col-md-6">
+        <!-- Лаб.2: модель передається з представлення на контролер -->
+        <form asp-action="Index" method="post" class="card card-body border-0 shadow-sm">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="mb-3">
+                <label asp-for="Name" class="form-label"></label>
+                <input asp-for="Name" class="form-control" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Email" class="form-label"></label>
+                <input asp-for="Email" class="form-control" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Message" class="form-label"></label>
+                <textarea asp-for="Message" class="form-control" rows="4"></textarea>
+                <span asp-validation-for="Message" class="text-danger"></span>
+            </div>
+            <button type="submit" class="btn btn-lumera align-self-start">Надіслати</button>
+        </form>
+    </div>
+    <div class="col-md-6">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">Наші контакти</h5>
+                <p class="mb-1"><i class="bi bi-geo-alt"></i> м. Рівне, вул. Косметична, 8</p>
+                <p class="mb-1"><i class="bi bi-telephone"></i> +380 (00) 000-00-08</p>
+                <p class="mb-0"><i class="bi bi-envelope"></i> info@lumera.local</p>
+            </div>
+        </div>
+    </div>
+</div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

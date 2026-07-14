@@ -1,0 +1,18 @@
+## .NET / Visual Studio
+bin/
+obj/
+.vs/
+*.user
+*.suo
+
+## EF Core local database
+*.db
+*.db-shm
+*.db-wal
+
+## Dev e-mail dump (Lab 7)
+App_Data/emails/
+
+## Rider / VS Code
+.idea/
+.vscode/

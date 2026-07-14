@@ -1,0 +1,27 @@
+@model LoginViewModel
+@{ ViewData["Title"] = "Вхід"; }
+<div class="col-lg-4 mx-auto">
+    <h1 class="lumera-brand mb-3">Вхід</h1>
+    <form asp-action="Login" method="post" class="card card-body border-0 shadow-sm">
+        <input type="hidden" name="returnUrl" value="@ViewData["ReturnUrl"]" />
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <div class="mb-3">
+            <label asp-for="UserName" class="form-label"></label>
+            <input asp-for="UserName" class="form-control" />
+            <span asp-validation-for="UserName" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Password" class="form-label"></label>
+            <input asp-for="Password" class="form-control" />
+            <span asp-validation-for="Password" class="text-danger"></span>
+        </div>
+        <div class="form-check mb-3">
+            <input asp-for="RememberMe" class="form-check-input" />
+            <label asp-for="RememberMe" class="form-check-label"></label>
+        </div>
+        <button type="submit" class="btn btn-lumera">Увійти</button>
+        <a asp-action="ForgotPassword" class="btn btn-link">Забули пароль?</a>
+    </form>
+    <p class="text-muted small mt-2">Тестовий адмін: <code>admin</code> / <code>admin</code></p>
+</div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

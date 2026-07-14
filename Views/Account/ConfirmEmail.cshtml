@@ -1,0 +1,13 @@
+@model bool
+@{ ViewData["Title"] = "Підтвердження пошти"; }
+@if (Model)
+{
+    <div class="alert alert-success col-lg-6 mx-auto">
+        <h4>E-mail підтверджено!</h4>
+        <a asp-action="Login" class="btn btn-lumera mt-2">Увійти</a>
+    </div>
+}
+else
+{
+    <div class="alert alert-danger col-lg-6 mx-auto">Не вдалося підтвердити e-mail.</div>
+}

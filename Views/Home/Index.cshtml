@@ -1,0 +1,80 @@
+@model HomeViewModel
+@{
+    ViewData["Title"] = "Головна";
+}
+
+<!-- HERO -->
+<section class="hero mb-5 text-center">
+    <h1 class="display-5 fw-bold lumera-brand">@ViewBag.Slogan</h1>
+    <p class="lead">Натуральна косметика для щоденного догляду та краси.</p>
+
+    <!-- Лаб.2: рядок і число, що передані з контролера -->
+    <div class="alert alert-warning d-inline-block mt-2">
+        <i class="bi bi-stars"></i> @Model.PromoMessage
+        <strong>−@Model.DiscountPercent%</strong>
+    </div>
+    <div>
+        <a class="btn btn-lumera btn-lg mt-2" asp-controller="Catalog" asp-action="Index">
+            Перейти до каталогу
+        </a>
+    </div>
+</section>
+
+<!-- Лаб.1: текстове поле (Bootstrap) — швидкий пошук -->
+<form class="row g-2 mb-4 justify-content-center" asp-controller="Catalog" asp-action="Index" method="get">
+    <div class="col-md-6">
+        <input type="text" name="Search" class="form-control form-control-lg"
+               placeholder="Пошук косметики...">
+    </div>
+    <div class="col-md-2">
+        <button type="submit" class="btn btn-lumera btn-lg w-100">Знайти</button>
+    </div>
+</form>
+
+<!-- Лаб.1: картки товарів (Bootstrap cards) -->
+<h2 class="h4 mb-3">Популярні товари</h2>
+<div class="row row-cols-1 row-cols-md-3 g-4 mb-5">
+    @foreach (var p in Model.Featured)
+    {
+        <div class="col">
+            <div class="card h-100 product-card border-0 shadow-sm">
+                <img src="@p.ImageUrl" class="card-img-top" alt="@p.Name">
+                <div class="card-body">
+                    <h5 class="card-title">@p.Name</h5>
+                    <p class="card-text text-muted small">@p.Category?.Name</p>
+                    <p class="price-tag">@p.Price.ToString("0.00") ₴</p>
+                </div>
+                <div class="card-footer bg-transparent border-0">
+                    <a asp-controller="Products" asp-action="Details" asp-route-id="@p.Id"
+                       class="btn btn-outline-secondary btn-sm w-100">Детальніше</a>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<!-- Лаб.1: таблиця характеристик і цін -->
+<h2 class="h4 mb-3">Характеристики та ціни</h2>
+<div class="table-responsive">
+    <table class="table table-striped align-middle">
+        <thead class="table-light">
+            <tr>
+                <th>Товар</th>
+                <th>Категорія</th>
+                <th>Характеристика</th>
+                <th class="text-end">Ціна, ₴</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var p in Model.Featured)
+            {
+                <tr>
+                    <td>@p.Name</td>
+                    <td>@p.Category?.Name</td>
+                    <td>@p.Specification</td>
+                    <td class="text-end price-tag">@p.Price.ToString("0.00")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
